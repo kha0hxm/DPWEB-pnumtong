@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie House | ร้านขนมคุกกี้โฮมเมด</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ส่วนหัวและเมนูหลัก -->
+    <header>
+        <div class="logo">🍪 Cookie House</div>
+        <nav>
+            <ul>
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#menu">เมนูคุกกี้</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+                <li>
+                    <button class="cart-btn" onclick="toggleCart()">
+                        🛒 ตะกร้า (<span id="cart-count">0</span>)
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- แบนเนอร์ -->
+    <section class="hero" id="home">
+        <h1>คุกกี้โฮมเมด อบสดใหม่ทุกวัน</h1>
+        <p>เนยแท้ 100% หวานกำลังดี หอมกรุ่นจากเตา</p>
+    </section>
+
+    <!-- ส่วนเนื้อหาหลัก -->
+    <main id="menu">
+        <h2 class="section-title">เมนูคุกกี้ทั้งหมด</h2>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCookies('all', this)">ทั้งหมด</button>
+            <button class="filter-btn" onclick="filterCookies('chocolate', this)">ช็อกโกแลต</button>
+            <button class="filter-btn" onclick="filterCookies('nut', this)">ถั่ว & ธัญพืช</button>
+            <button class="filter-btn" onclick="filterCookies('special', this)">รสพิเศษ</button>
+        </div>
+
+        <div class="cookie-grid" id="cookie-container"></div>
+    </main>
+
+    <!-- หน้าต่างตะกร้าสินค้า -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ตะกร้าสินค้า</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items-container">
+                <p class="empty-msg">ยังไม่มีสินค้าในตะกร้า</p>
+            </div>
+            <div class="total-section">
+                ยอดรวมทั้งหมด: <span id="cart-total">0</span> บาท
+            </div>
+            <button class="checkout-btn" onclick="checkout()">ยืนยันการสั่งซื้อ</button>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายเว็บ -->
+    <footer id="contact">
+        จัดทำโดย ปพิชญา นุ่มทอง | 42 Bangkok Discovery Piscine Rush Project
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
