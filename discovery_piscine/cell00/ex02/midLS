@@ -1,0 +1,4 @@
+cd ~/discovery_piscine/cell00
+mkdir ex02
+cd ex02
+echo "ls -m" > midLS
