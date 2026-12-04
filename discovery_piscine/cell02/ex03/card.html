@@ -1,0 +1,142 @@
+cd ~/discovery_piscine/cell02
+mkdir ex03
+cd ex03
+
+cat << 'EOF' > card.css
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #f4f4f6;
+	font-family: "Helvetica Neue", Arial, sans-serif;
+	padding: 24px;
+}
+
+.profile-card {
+	width: 340px;
+	background-color: #ffffff;
+	border-radius: 14px;
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+	overflow: hidden;
+	text-align: center;
+}
+
+.card-header {
+	background-color: #1e293b;
+	color: #ffffff;
+	padding: 18px 20px;
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: 0.4px;
+}
+
+.info-table {
+	width: 100%;
+	border-collapse: collapse;
+	border: none;
+}
+
+.info-table td {
+	border: none;
+	padding: 8px 16px;
+}
+
+.avatar {
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid #e2e8f0;
+	display: inline-block;
+	margin-top: 8px;
+}
+
+.login-name {
+	font-size: 20px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.description {
+	font-size: 14px;
+	color: #475569;
+}
+
+.socials {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	margin: 4px 0;
+}
+
+.socials img {
+	width: 24px;
+	height: 24px;
+	object-fit: contain;
+	display: block;
+}
+
+.contact-btn {
+	display: block;
+	width: 100%;
+	padding: 14px;
+	background-color: #0f172a;
+	color: #ffffff;
+	text-decoration: none;
+	font-size: 15px;
+	font-weight: 600;
+	transition: background-color 0.2s ease;
+}
+
+.contact-btn:hover {
+	background-color: #334155;
+}
+EOF
+
+cat << 'EOF' > card.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>User profile card</title>
+	<link rel="stylesheet" href="card.css">
+</head>
+<body>
+	<div class="profile-card">
+		<div class="card-header">User Profile</div>
+
+		<table class="info-table">
+			<tr>
+				<td><img src="avatar.jpg" alt="Profile picture" class="avatar"></td>
+			</tr>
+			<tr>
+				<td class="login-name">kha0hxm</td>
+			</tr>
+			<tr>
+				<td class="description">Student &amp; Creator</td>
+			</tr>
+			<tr>
+				<td>
+					<div class="socials">
+						<a href="https://www.instagram.com"><img src="ig.png" alt="Instagram"></a>
+						<a href="https://www.tiktok.com"><img src="tiktok.png" alt="TikTok"></a>
+						<a href="https://x.com"><img src="x.png" alt="X"></a>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<a href="#contact" class="contact-btn">Contact</a>
+	</div>
+</body>
+</html>
+EOF
