@@ -1,0 +1,43 @@
+cd ~/discovery_piscine/cell01
+mkdir ex05
+cd ex05
+cat << 'EOF' > tab.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tab</title>
+	<style>
+		body {
+			margin: 20px;
+			font-family: Arial, sans-serif;
+		}
+		table {
+			width: 100%;
+			border-collapse: collapse;
+			table-layout: fixed;
+		}
+		td {
+			border: 1px solid #222;
+			padding: 45px 10px;
+			vertical-align: middle;
+		}
+		.cell-one {
+			background-color: #c2c978;
+		}
+		.cell-two {
+			background-color: #f4c2aa;
+		}
+	</style>
+</head>
+<body>
+	<table>
+		<tr>
+			<td class="cell-one">First cell</td>
+			<td class="cell-two">Second cell</td>
+		</tr>
+	</table>
+</body>
+</html>
+EOF
