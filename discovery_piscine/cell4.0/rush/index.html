@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warm Crumbs - Homemade Cookie Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF9;
+      --bg-beige: #F5EBE0;
+      --choco-dark: #4A2C2A;
+      --caramel: #C68B59;
+      --caramel-hover: #A97142;
+      --text-muted: #7F6A68;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--choco-dark);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(74, 44, 42, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--choco-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--choco-dark);
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--caramel);
+    }
+
+    .cart-btn {
+      background-color: var(--choco-dark);
+      color: var(--white);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s;
+    }
+
+    .cart-btn:hover {
+      background-color: var(--caramel);
+    }
+
+    .hero {
+      background-color: var(--bg-beige);
+      padding: 4rem 5%;
+      text-align: center;
+      border-bottom: 1px solid rgba(74, 44, 42, 0.1);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--choco-dark);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--caramel);
+      color: var(--white);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--caramel-hover);
+    }
+
+    .menu-section {
+      padding: 4rem 5%;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      flex-grow: 1;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--white);
+      border: 1px solid var(--caramel);
+      color: var(--choco-dark);
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--caramel);
+      color: var(--white);
+    }
+
+    .cookie-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .cookie-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(74, 44, 42, 0.05);
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cookie-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .cookie-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: var(--bg-beige);
+    }
+
+    .cookie-info {
+      padding: 1.5rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cookie-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .cookie-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .cookie-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .cookie-price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--caramel);
+    }
+
+    .add-btn {
+      background: var(--bg-beige);
+      color: var(--choco-dark);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--choco-dark);
+      color: var(--white);
+    }
+
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: var(--white);
+      box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+      z-index: 200;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+
+    .cart-modal.open {
+      display: flex;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--bg-beige);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--choco-dark);
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .qty-controls button {
+      background: var(--bg-beige);
+      border: none;
+      width: 25px;
+      height: 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cart-total {
+      border-top: 2px solid var(--bg-beige);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--choco-dark);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .checkout-btn:hover {
+      background: var(--caramel);
+    }
+
+    /* แถบ Footer สีเทาเข้มเหมือนในรูป */
+    footer {
+      background-color: #26292E;
+      color: #C8CDD5;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 14px;
+      width: 100%;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">🍪 WARM CRUMBS</a>
+    <nav>
+      <ul>
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#menu">เมนูคุกกี้</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 ตะกร้า (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <section id="home" class="hero">
+    <h1>คุกกี้โฮมเมด อบสดใหม่ทุกวัน</h1>
+    <p>คัดสรรเนยแท้และดาร์กช็อกโกแลตนำเข้า หวานกำลังดี กรอบนอกนุ่มใน พร้อมส่งความสุขถึงหน้าบ้านคุณ</p>
+    <a href="#menu" class="btn-primary">เลือกดูเมนูคุกกี้</a>
+  </section>
+
+  <section id="menu" class="menu-section">
+    <h2 class="section-title">เมนูคุกกี้ของเรา</h2>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn active" onclick="filterCookies('all', this)">ทั้งหมด</button>
+      <button class="filter-btn" onclick="filterCookies('soft', this)">ซอฟต์คุกกี้ (Soft Baked)</button>
+      <button class="filter-btn" onclick="filterCookies('crispy', this)">คุกกี้กรอบ (Crispy)</button>
+      <button class="filter-btn" onclick="filterCookies('box', this)">เซตกล่องของขวัญ</button>
+    </div>
+
+    <div id="cookie-list" class="cookie-grid"></div>
+  </section>
+
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-header">
+      <h3>ตะกร้าสินค้าของคุณ</h3>
+      <button class="close-cart" onclick="toggleCart()">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p style="text-align:center; color:#888; margin-top:2rem;">ยังไม่มีสินค้าในตะกร้า</p>
+    </div>
+    <div class="cart-total">
+      <div style="display:flex; justify-content:space-between; font-weight:600; font-size:1.1rem;">
+        <span>ยอดรวมทั้งหมด:</span>
+        <span>฿<span id="total-price">0</span></span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">ยืนยันการสั่งซื้อ</button>
+    </div>
+  </div>
+
+  <footer>
+    จัดทำโดย ปพิชญา นุ่มทอง | 42 Bangkok Discovery Piscine Rush Project
+  </footer>
+
+  <script>
+    const cookies = [
+      {
+        id: 1,
+        name: "Classic Choc Chip Soft Cookie",
+        category: "soft",
+        price: 65,
+        desc: "ซอฟต์คุกกี้เนยสดแท้ สอดไส้ดาร์กช็อกโกแลตเยิ้มๆ อบใหม่ทุกเช้า",
+        img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 2,
+        name: "Double Dark Chocolate",
+        category: "soft",
+        price: 75,
+        desc: "แป้งโกโก้เข้มข้นผสมดาร์กช็อกโกแลต 70% หวานน้อย เข้มสะใจ",
+        img: "https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 3,
+        name: "Almond Butter Crispy",
+        category: "crispy",
+        price: 55,
+        desc: "คุกกี้เนยสดอบกรอบ โรยหน้าด้วยอัลมอนด์สไลซ์อบหอมกรุ่น",
+        img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80"
+      },
+      {
+        id: 4,
+        name: "Assorted Gift Box (6 Pcs)",
+        category: "box",
+        price: 380,
+        desc: "เซตกล่องของขวัญคละรสชาติยอดนิยม 6 ชิ้น พร้อมการ์ดอวยพร",
+        img: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=500&q=80"
+      }
+    ];
+
+    let cart = [];
+
+    function renderCookies(items) {
+      const list = document.getElementById('cookie-list');
+      list.innerHTML = items.map(cookie => `
+        <div class="cookie-card">
+          <img src="${cookie.img}" alt="${cookie.name}" class="cookie-img">
+          <div class="cookie-info">
+            <div>
+              <div class="cookie-title">${cookie.name}</div>
+              <div class="cookie-desc">${cookie.desc}</div>
+            </div>
+            <div class="cookie-footer">
+              <span class="cookie-price">฿${cookie.price}</span>
+              <button class="add-btn" onclick="addToCart(${cookie.id})">+ เพิ่มลงตะกร้า</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCookies(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (category === 'all') {
+        renderCookies(cookies);
+      } else {
+        const filtered = cookies.filter(c => c.category === category);
+        renderCookies(filtered);
+      }
+    }
+
+    function addToCart(id) {
+      const item = cookies.find(c => c.id === id);
+      const existing = cart.find(c => c.id === id);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const index = cart.findIndex(c => c.id === id);
+      if (index !== -1) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cart-count');
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('total-price');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p style="text-align:center; color:#888; margin-top:2rem;">ยังไม่มีสินค้าในตะกร้า</p>';
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:500;">${item.name}</div>
+            <div style="font-size:0.85rem; color:#7F6A68;">฿${item.price} x ${item.qty}</div>
+          </div>
+          <div class="qty-controls">
+            <button onclick="changeQty(${item.id}, -1)">-</button>
+            <span style="margin:0 8px;">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-modal').classList.toggle('open');
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('กรุณาเลือกคุกกี้ลงตะกร้าก่อนทำการสั่งซื้อครับ');
+        return;
+      }
+      alert('ขอบคุณสำหรับคำสั่งซื้อ! ทางร้านได้รับออเดอร์ของคุณเรียบร้อยแล้ว 🍪');
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    renderCookies(cookies);
+  </script>
+</body>
+</html>
