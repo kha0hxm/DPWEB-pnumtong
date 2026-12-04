@@ -1,0 +1,100 @@
+cd ~/discovery_piscine/cell02
+mkdir ex02
+cd ex02
+
+cat << 'EOF' > parallax.css
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html, body {
+	height: 100%;
+	font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.parallax {
+	position: relative;
+	min-height: 100vh;
+	background-attachment: fixed;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.parallax-one {
+	background-image: url("bg1.jpg");
+}
+
+.parallax-two {
+	background-image: url("bg2.jpg");
+}
+
+.parallax::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.caption {
+	position: relative;
+	z-index: 1;
+	color: #ffffff;
+	background-color: rgba(0, 0, 0, 0.65);
+	padding: 16px 28px;
+	border-radius: 8px;
+	font-size: 28px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+}
+
+.middle-section {
+	background-color: #000000;
+	color: #ffffff;
+	min-height: 60vh;
+	padding: 80px 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.middle-content {
+	max-width: 720px;
+	font-size: 22px;
+	line-height: 1.6;
+}
+EOF
+
+cat << 'EOF' > parallax.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Parallax</title>
+	<link rel="stylesheet" href="parallax.css">
+</head>
+<body>
+	<section class="parallax parallax-one">
+		<div class="caption">Welcome to Parallax</div>
+	</section>
+
+	<section class="middle-section">
+		<div class="middle-content">
+			<p>This is the black block in the middle with a message of your choice.</p>
+		</div>
+	</section>
+
+	<section class="parallax parallax-two">
+		<div class="caption">See you at the bottom</div>
+	</section>
+</body>
+</html>
+EOF
