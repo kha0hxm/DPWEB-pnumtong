@@ -1,529 +1,547 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Warm Crumbs - Homemade Cookie Shop</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-cream: #FFFDF9;
-      --bg-beige: #F5EBE0;
-      --choco-dark: #4A2C2A;
-      --caramel: #C68B59;
-      --caramel-hover: #A97142;
-      --text-muted: #7F6A68;
-      --white: #FFFFFF;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khaohom's Bakery | ร้านขนมคุกกี้โฮมเมด</title>
+    <style>
+        /* ตั้งค่าพื้นฐานและฟอนต์ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Prompt', sans-serif;
-    }
+        body {
+            background-color: #FFFDF9;
+            color: #333333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
 
-    body {
-      background-color: var(--bg-cream);
-      color: var(--choco-dark);
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
+        /* 1. ส่วนหัวและเมนูหลัก (Header & Navbar) */
+        header {
+            background-color: #4A2C2A;
+            color: #FFFFFF;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
 
-    header {
-      background-color: var(--white);
-      box-shadow: 0 2px 10px rgba(74, 44, 42, 0.06);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
 
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--choco-dark);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-    }
+        nav a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
 
-    nav a {
-      text-decoration: none;
-      color: var(--choco-dark);
-      font-weight: 400;
-      transition: color 0.3s;
-    }
+        nav a:hover {
+            color: #F4A261;
+        }
 
-    nav a:hover {
-      color: var(--caramel);
-    }
+        .cart-btn {
+            background-color: #D98A3C;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
 
-    .cart-btn {
-      background-color: var(--choco-dark);
-      color: var(--white);
-      border: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 50px;
-      cursor: pointer;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.3s;
-    }
+        .cart-btn:hover {
+            background-color: #B86E24;
+        }
 
-    .cart-btn:hover {
-      background-color: var(--caramel);
-    }
+        /* 2. ส่วนแบนเนอร์ (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(74, 44, 42, 0.75), rgba(74, 44, 42, 0.75)), 
+                        url('https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
 
-    .hero {
-      background-color: var(--bg-beige);
-      padding: 4rem 5%;
-      text-align: center;
-      border-bottom: 1px solid rgba(74, 44, 42, 0.1);
-    }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
 
-    .hero h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.8rem;
-      color: var(--choco-dark);
-    }
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #F3E5D8;
+        }
 
-    .hero p {
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto 1.5rem;
-    }
+        /* 3. ส่วนเมนูหลัก (Main Content) */
+        main {
+            flex: 1;
+            padding: 40px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
 
-    .btn-primary {
-      background-color: var(--caramel);
-      color: var(--white);
-      padding: 0.8rem 2rem;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 500;
-      display: inline-block;
-      transition: background 0.3s;
-    }
+        .section-title {
+            text-align: center;
+            color: #4A2C2A;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
 
-    .btn-primary:hover {
-      background-color: var(--caramel-hover);
-    }
+        /* ปุ่มกรองหมวดหมู่ */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
 
-    .menu-section {
-      padding: 4rem 5%;
-      max-width: 1200px;
-      width: 100%;
-      margin: 0 auto;
-      flex-grow: 1;
-    }
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid #4A2C2A;
+            background-color: transparent;
+            color: #4A2C2A;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
 
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      margin-bottom: 1.5rem;
-    }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #4A2C2A;
+            color: white;
+        }
 
-    .filter-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-    }
+        /* ตารางแสดงรายการคุกกี้ */
+        .cookie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
 
-    .filter-btn {
-      background: var(--white);
-      border: 1px solid var(--caramel);
-      color: var(--choco-dark);
-      padding: 0.5rem 1.5rem;
-      border-radius: 25px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
+        .cookie-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
 
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--caramel);
-      color: var(--white);
-    }
+        .cookie-card:hover {
+            transform: translateY(-5px);
+        }
 
-    .cookie-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 2rem;
-    }
+        .cookie-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
 
-    .cookie-card {
-      background: var(--white);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(74, 44, 42, 0.05);
-      transition: transform 0.3s;
-      display: flex;
-      flex-direction: column;
-    }
+        .cookie-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
 
-    .cookie-card:hover {
-      transform: translateY(-5px);
-    }
+        .cookie-info h3 {
+            color: #4A2C2A;
+            margin-bottom: 8px;
+        }
 
-    .cookie-img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      background-color: var(--bg-beige);
-    }
+        .cookie-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
 
-    .cookie-info {
-      padding: 1.5rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+        .cookie-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #EEE;
+            padding-top: 12px;
+        }
 
-    .cookie-title {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 0.4rem;
-    }
+        .price {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #D98A3C;
+        }
 
-    .cookie-desc {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
+        .add-btn {
+            background-color: #4A2C2A;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
 
-    .cookie-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-    }
+        .add-btn:hover {
+            background-color: #6B423F;
+        }
 
-    .cookie-price {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--caramel);
-    }
+        /* หน้าต่างตะกร้าสินค้า (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
 
-    .add-btn {
-      background: var(--bg-beige);
-      color: var(--choco-dark);
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
 
-    .add-btn:hover {
-      background: var(--choco-dark);
-      color: var(--white);
-    }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #DDD;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
 
-    .cart-modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 100%;
-      max-width: 400px;
-      height: 100vh;
-      background: var(--white);
-      box-shadow: -5px 0 20px rgba(0,0,0,0.1);
-      z-index: 200;
-      flex-direction: column;
-      padding: 1.5rem;
-    }
+        .close-btn {
+            font-size: 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
 
-    .cart-modal.open {
-      display: flex;
-    }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #EEE;
+        }
 
-    .cart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--bg-beige);
-      padding-bottom: 1rem;
-      margin-bottom: 1rem;
-    }
+        .qty-controls button {
+            padding: 2px 8px;
+            margin: 0 4px;
+            cursor: pointer;
+        }
 
-    .close-cart {
-      background: none;
-      border: none;
-      font-size: 1.5rem;
-      cursor: pointer;
-      color: var(--choco-dark);
-    }
+        .total-section {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #4A2C2A;
+        }
 
-    .cart-items {
-      flex-grow: 1;
-      overflow-y: auto;
-    }
+        .checkout-btn {
+            width: 100%;
+            background-color: #2A9D8F;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
 
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.8rem 0;
-      border-bottom: 1px solid #f0f0f0;
-    }
+        .checkout-btn:hover {
+            background-color: #21867A;
+        }
 
-    .qty-controls button {
-      background: var(--bg-beige);
-      border: none;
-      width: 25px;
-      height: 25px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .cart-total {
-      border-top: 2px solid var(--bg-beige);
-      padding-top: 1rem;
-      margin-top: 1rem;
-    }
-
-    .checkout-btn {
-      width: 100%;
-      background: var(--choco-dark);
-      color: var(--white);
-      border: none;
-      padding: 1rem;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 1rem;
-    }
-
-    .checkout-btn:hover {
-      background: var(--caramel);
-    }
-
-    /* แถบ Footer สีเทาเข้มเหมือนในรูป */
-    footer {
-      background-color: #26292E;
-      color: #C8CDD5;
-      text-align: center;
-      padding: 14px 20px;
-      font-size: 14px;
-      width: 100%;
-      margin-top: auto;
-    }
-  </style>
+        /* 4. ส่วนท้ายเว็บ (Footer สีเทาตามตัวอย่าง) */
+        footer {
+            background-color: #E0E0E0;
+            color: #444444;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid #CCCCCC;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <a href="#" class="logo">🍪 WARM CRUMBS</a>
-    <nav>
-      <ul>
-        <li><a href="#home">หน้าแรก</a></li>
-        <li><a href="#menu">เมนูคุกกี้</a></li>
-      </ul>
-    </nav>
-    <button class="cart-btn" onclick="toggleCart()">
-      🛒 ตะกร้า (<span id="cart-count">0</span>)
-    </button>
-  </header>
+    <!-- ส่วนหัว (Header & Main Menu) -->
+    <header>
+        <div class="logo">🍪 Cookie House</div>
+        <nav>
+            <ul>
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#menu">เมนูคุกกี้</a></li>
+                <li><a href="#contact">ติดต่อเรา</a></li>
+                <li>
+                    <button class="cart-btn" onclick="toggleCart()">
+                        🛒 ตะกร้า (<span id="cart-count">0</span>)
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
-  <section id="home" class="hero">
-    <h1>คุกกี้โฮมเมด อบสดใหม่ทุกวัน</h1>
-    <p>คัดสรรเนยแท้และดาร์กช็อกโกแลตนำเข้า หวานกำลังดี กรอบนอกนุ่มใน พร้อมส่งความสุขถึงหน้าบ้านคุณ</p>
-    <a href="#menu" class="btn-primary">เลือกดูเมนูคุกกี้</a>
-  </section>
+    <!-- ส่วนแบนเนอร์ต้อนรับ -->
+    <section class="hero" id="home">
+        <h1>คุกกี้โฮมเมด อบสดใหม่ทุกวัน</h1>
+        <p>คัดสรรวัตถุดิบพรีเมียม เนยแท้ 100% หวานกำลังดี หอมกรุ่นจากเตา</p>
+    </section>
 
-  <section id="menu" class="menu-section">
-    <h2 class="section-title">เมนูคุกกี้ของเรา</h2>
-    
-    <div class="filter-buttons">
-      <button class="filter-btn active" onclick="filterCookies('all', this)">ทั้งหมด</button>
-      <button class="filter-btn" onclick="filterCookies('soft', this)">ซอฟต์คุกกี้ (Soft Baked)</button>
-      <button class="filter-btn" onclick="filterCookies('crispy', this)">คุกกี้กรอบ (Crispy)</button>
-      <button class="filter-btn" onclick="filterCookies('box', this)">เซตกล่องของขวัญ</button>
-    </div>
-
-    <div id="cookie-list" class="cookie-grid"></div>
-  </section>
-
-  <div id="cart-modal" class="cart-modal">
-    <div class="cart-header">
-      <h3>ตะกร้าสินค้าของคุณ</h3>
-      <button class="close-cart" onclick="toggleCart()">&times;</button>
-    </div>
-    <div id="cart-items" class="cart-items">
-      <p style="text-align:center; color:#888; margin-top:2rem;">ยังไม่มีสินค้าในตะกร้า</p>
-    </div>
-    <div class="cart-total">
-      <div style="display:flex; justify-content:space-between; font-weight:600; font-size:1.1rem;">
-        <span>ยอดรวมทั้งหมด:</span>
-        <span>฿<span id="total-price">0</span></span>
-      </div>
-      <button class="checkout-btn" onclick="checkout()">ยืนยันการสั่งซื้อ</button>
-    </div>
-  </div>
-
-  <footer>
-    จัดทำโดย ปพิชญา นุ่มทอง | 42 Bangkok Discovery Piscine Rush Project
-  </footer>
-
-  <script>
-    const cookies = [
-      {
-        id: 1,
-        name: "Classic Choc Chip Soft Cookie",
-        category: "soft",
-        price: 65,
-        desc: "ซอฟต์คุกกี้เนยสดแท้ สอดไส้ดาร์กช็อกโกแลตเยิ้มๆ อบใหม่ทุกเช้า",
-        img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: 2,
-        name: "Double Dark Chocolate",
-        category: "soft",
-        price: 75,
-        desc: "แป้งโกโก้เข้มข้นผสมดาร์กช็อกโกแลต 70% หวานน้อย เข้มสะใจ",
-        img: "https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: 3,
-        name: "Almond Butter Crispy",
-        category: "crispy",
-        price: 55,
-        desc: "คุกกี้เนยสดอบกรอบ โรยหน้าด้วยอัลมอนด์สไลซ์อบหอมกรุ่น",
-        img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80"
-      },
-      {
-        id: 4,
-        name: "Assorted Gift Box (6 Pcs)",
-        category: "box",
-        price: 380,
-        desc: "เซตกล่องของขวัญคละรสชาติยอดนิยม 6 ชิ้น พร้อมการ์ดอวยพร",
-        img: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=500&q=80"
-      }
-    ];
-
-    let cart = [];
-
-    function renderCookies(items) {
-      const list = document.getElementById('cookie-list');
-      list.innerHTML = items.map(cookie => `
-        <div class="cookie-card">
-          <img src="${cookie.img}" alt="${cookie.name}" class="cookie-img">
-          <div class="cookie-info">
-            <div>
-              <div class="cookie-title">${cookie.name}</div>
-              <div class="cookie-desc">${cookie.desc}</div>
-            </div>
-            <div class="cookie-footer">
-              <span class="cookie-price">฿${cookie.price}</span>
-              <button class="add-btn" onclick="addToCart(${cookie.id})">+ เพิ่มลงตะกร้า</button>
-            </div>
-          </div>
+    <!-- ส่วนเนื้อหาหลัก (Menu Section) -->
+    <main id="menu">
+        <h2 class="section-title">เลือกเมนูคุกกี้ที่คุณชื่นชอบ</h2>
+        
+        <!-- ปุ่มตัวกรองหมวดหมู่ -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCookies('all', this)">ทั้งหมด</button>
+            <button class="filter-btn" onclick="filterCookies('chocolate', this)">ช็อกโกแลต</button>
+            <button class="filter-btn" onclick="filterCookies('nut', this)">ถั่ว & ธัญพืช</button>
+            <button class="filter-btn" onclick="filterCookies('special', this)">รสพิเศษ</button>
         </div>
-      `).join('');
-    }
 
-    function filterCookies(category, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+        <!-- พื้นที่สำหรับแสดงรายการคุกกี้ด้วย JavaScript -->
+        <div class="cookie-grid" id="cookie-container"></div>
+    </main>
 
-      if (category === 'all') {
-        renderCookies(cookies);
-      } else {
-        const filtered = cookies.filter(c => c.category === category);
-        renderCookies(filtered);
-      }
-    }
+    <!-- หน้าต่างตะกร้าสินค้า (Cart Modal) -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ตะกร้าสินค้าของคุณ</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div id="cart-items-container">
+                <p style="text-align:center; color:#888;">ยังไม่มีสินค้าในตะกร้า</p>
+            </div>
+            <div class="total-section">
+                ยอดรวมทั้งหมด: <span id="cart-total">0</span> บาท
+            </div>
+            <button class="checkout-btn" onclick="checkout()">ยืนยันการสั่งซื้อ</button>
+        </div>
+    </div>
 
-    function addToCart(id) {
-      const item = cookies.find(c => c.id === id);
-      const existing = cart.find(c => c.id === id);
+    <!-- ส่วนท้ายเว็บ (Footer สีเทาตามตัวอย่าง) -->
+    <footer id="contact">
+        จัดทำโดย ปพิชญา นุ่มทอง | 42 Bangkok Discovery Piscine Rush Project
+    </footer>
 
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...item, qty: 1 });
-      }
-      updateCartUI();
-    }
+    <!-- ส่วนโค้ด JavaScript ควบคุมการทำงานทั้งหมด -->
+    <script>
+        // 1. ข้อมูลรายการคุกกี้ (Array of Objects)
+        const cookiesData = [
+            {
+                id: 1,
+                name: "ซอฟต์คุกกี้ดาร์กช็อกโกแลตชิป",
+                category: "chocolate",
+                price: 55,
+                desc: "คุกกี้เนื้อนุ่มหนึบ สอดไส้ดาร์กช็อกโกแลตแท้ 70% ละลายในปาก",
+                img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 2,
+                name: "คุกกี้แมคคาเดเมียไวท์ช็อก",
+                category: "nut",
+                price: 65,
+                desc: "หอมเนยสดแท้ ผสานความกรุบกรอบของถั่วแมคคาเดเมียอบและไวท์ช็อกโกแลต",
+                img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 3,
+                name: "คุกกี้มัทฉะเกียวโตอัลมอนด์",
+                category: "special",
+                price: 60,
+                desc: "ผงมัทฉะแท้จากญี่ปุ่น เข้มข้น หอมกลิ่นชาเขียว ท็อปด้วยอัลมอนด์สไลซ์",
+                img: "https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 4,
+                name: "ดับเบิ้ลช็อกโกแลตบราวนี่คุกกี้",
+                category: "chocolate",
+                price: 60,
+                desc: "เนื้อสัมผัสแบบบราวนี่หน้าฟิล์ม เข้มข้นด้วยผงโกโก้และช็อกโกแลตชิป",
+                img: "https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 5,
+                name: "คุกกี้ข้าวโอ๊ตลูกเกดอบเชย",
+                category: "nut",
+                price: 50,
+                desc: "สายสุขภาพต้องลอง ข้าวโอ๊ตเต็มเมล็ดอบกรอบพร้อมลูกเกดและกลิ่นซินนามอนอ่อนๆ",
+                img: "https://images.unsplash.com/photo-1590080874088-eec64895b423?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 6,
+                name: "เรดเวลเวทครีมชีสคุกกี้",
+                category: "special",
+                price: 70,
+                desc: "คุกกี้สีแดงกำมะหยี่ สอดไส้ครีมชีสเยิ้มๆ รสชาติหวานอมเปรี้ยวลงตัว",
+                img: "https://images.unsplash.com/photo-1619149651177-b09092806f1a?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
 
-    function changeQty(id, delta) {
-      const index = cart.findIndex(c => c.id === id);
-      if (index !== -1) {
-        cart[index].qty += delta;
-        if (cart[index].qty <= 0) {
-          cart.splice(index, 1);
+        // ตัวแปรเก็บข้อมูลตะกร้าสินค้า
+        let cart = [];
+
+        // 2. ฟังก์ชันแสดงรายการคุกกี้บนหน้าเว็บ
+        function renderCookies(items) {
+            const container = document.getElementById('cookie-container');
+            container.innerHTML = ''; // ล้างข้อมูลเก่า
+
+            items.forEach(cookie => {
+                const card = document.createElement('div');
+                card.className = 'cookie-card';
+                card.innerHTML = `
+                    <img src="${cookie.img}" alt="${cookie.name}" class="cookie-img">
+                    <div class="cookie-info">
+                        <div>
+                            <h3>${cookie.name}</h3>
+                            <p>${cookie.desc}</p>
+                        </div>
+                        <div class="cookie-footer">
+                            <span class="price">${cookie.price} ฿</span>
+                            <button class="add-btn" onclick="addToCart(${cookie.id})">+ ใส่ตะกร้า</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
         }
-      }
-      updateCartUI();
-    }
 
-    function updateCartUI() {
-      const countEl = document.getElementById('cart-count');
-      const itemsEl = document.getElementById('cart-items');
-      const totalEl = document.getElementById('total-price');
+        // 3. ฟังก์ชันกรองหมวดหมู่คุกกี้
+        function filterCookies(category, btnElement) {
+            // เปลี่ยนสถานะปุ่ม Active
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
 
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            if (category === 'all') {
+                renderCookies(cookiesData);
+            } else {
+                const filtered = cookiesData.filter(item => item.category === category);
+                renderCookies(filtered);
+            }
+        }
 
-      countEl.textContent = totalQty;
-      totalEl.textContent = totalPrice;
+        // 4. ฟังก์ชันเพิ่มสินค้าลงตะกร้า
+        function addToCart(id) {
+            const product = cookiesData.find(item => item.id === id);
+            const existingItem = cart.find(item => item.id === id);
 
-      if (cart.length === 0) {
-        itemsEl.innerHTML = '<p style="text-align:center; color:#888; margin-top:2rem;">ยังไม่มีสินค้าในตะกร้า</p>';
-        return;
-      }
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+        }
 
-      itemsEl.innerHTML = cart.map(item => `
-        <div class="cart-item">
-          <div>
-            <div style="font-weight:500;">${item.name}</div>
-            <div style="font-size:0.85rem; color:#7F6A68;">฿${item.price} x ${item.qty}</div>
-          </div>
-          <div class="qty-controls">
-            <button onclick="changeQty(${item.id}, -1)">-</button>
-            <span style="margin:0 8px;">${item.qty}</span>
-            <button onclick="changeQty(${item.id}, 1)">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
+        // 5. ฟังก์ชันอัปเดตตัวเลขและรายการในตะกร้า
+        function updateCartUI() {
+            const countSpan = document.getElementById('cart-count');
+            const itemsContainer = document.getElementById('cart-items-container');
+            const totalSpan = document.getElementById('cart-total');
 
-    function toggleCart() {
-      document.getElementById('cart-modal').classList.toggle('open');
-    }
+            // นับจำนวนชิ้นทั้งหมด
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            countSpan.innerText = totalItems;
 
-    function checkout() {
-      if (cart.length === 0) {
-        alert('กรุณาเลือกคุกกี้ลงตะกร้าก่อนทำการสั่งซื้อครับ');
-        return;
-      }
-      alert('ขอบคุณสำหรับคำสั่งซื้อ! ทางร้านได้รับออเดอร์ของคุณเรียบร้อยแล้ว 🍪');
-      cart = [];
-      updateCartUI();
-      toggleCart();
-    }
+            // แสดงรายการใน Modal
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="text-align:center; color:#888;">ยังไม่มีสินค้าในตะกร้า</p>';
+                totalSpan.innerText = '0';
+                return;
+            }
 
-    renderCookies(cookies);
-  </script>
+            itemsContainer.innerHTML = '';
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                totalPrice += item.price * item.qty;
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small>${item.price} ฿ / ชิ้น</small>
+                    </div>
+                    <div class="qty-controls">
+                        <button onclick="changeQty(${item.id}, -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button onclick="changeQty(${item.id}, 1)">+</button>
+                    </div>
+                `;
+                itemsContainer.appendChild(row);
+            });
+
+            totalSpan.innerText = totalPrice;
+        }
+
+        // 6. ฟังก์ชันเพิ่ม-ลดจำนวนในตะกร้า
+        function changeQty(id, delta) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += delta;
+                if (cart[itemIndex].qty <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                updateCartUI();
+            }
+        }
+
+        // 7. เปิด-ปิดหน้าต่างตะกร้า
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        // 8. ฟังก์ชันสั่งซื้อสินค้า
+        function checkout() {
+            if (cart.length === 0) {
+                alert('กรุณาเลือกขนมคุกกี้ใส่ตะกร้าก่อนสั่งซื้อครับ');
+                return;
+            }
+            alert('ขอบคุณสำหรับคำสั่งซื้อ! ระบบได้รับออเดอร์ขนมคุกกี้ของคุณเรียบร้อยแล้ว 🍪');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // เริ่มต้นโหลดเมนูทั้งหมดเมื่อเปิดหน้าเว็บ
+        renderCookies(cookiesData);
+    </script>
 </body>
 </html>
